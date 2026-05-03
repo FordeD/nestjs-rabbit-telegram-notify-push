@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model NotificationEvent {
+  id          String             @id
+  recipient   String?
+  message     String
+  status      NotificationStatus @default(PENDING)
+  attempts    Int                @default(0)
+  error       String?
+  publishedAt DateTime           @default(now())
+  processedAt DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}
+
+model TelegramSubscriber {
+  chatId    String   @id
+  username  String?
+  firstName String?
+  lastName  String?
+  isActive  Boolean  @default(true)
+  startedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
